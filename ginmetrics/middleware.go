@@ -160,12 +160,8 @@ func (m *Monitor) monitorInterceptor(ctx *gin.Context) {
 		return
 	}
 	startTime := time.Now()
-
-	// execute normal process.
+	defer m.ginMetricHandle(ctx, startTime)
 	ctx.Next()
-
-	// after request
-	m.ginMetricHandle(ctx, startTime)
 }
 
 func (m *Monitor) ginMetricHandle(ctx *gin.Context, start time.Time) {
